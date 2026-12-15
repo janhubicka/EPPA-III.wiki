@@ -1,10 +1,9 @@
 # The imprimitive EPPA classification — exact Lean implementation
-
 **Project:** EPPA III · **checked branch:** `formalization/imprimitive-section5-6-integration-20261117` · **main result:** `nonhomogeneous_transitive_imprimitive_eppa_global_classification`.
 
 This page documents the **necessity** direction for an arbitrary finite selected graph and an actual nonhomogeneous vertex-transitive imprimitive EPPA host of at most twice the base order. It contains the **complete top-level Lean source** and the necessary model and predicate declarations copied from the project. Its only external classification premise is Gardiner's theorem **for the selected graph G**, encoded as an ordinary explicit hypothesis. This is neither a proof of Gardiner nor a sufficiency theorem for all candidate hosts.
 
-**Source-of-truth and reproducibility:** [global theorem](../../EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean), [Gardiner bridge](../../EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [host models](../../EPPAIII/BlockSystems/ImprimitiveProposition617.lean), [axiom checks](../../CheckAxioms.lean). Source snippets below are exact checked-revision excerpts; the full module at the end includes its proof. The exported Lean file, not the wiki copy, is authoritative.
+**Source-of-truth and reproducibility:** [global theorem](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean), [Gardiner bridge](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [host models](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveProposition617.lean), [axiom checks](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/CheckAxioms.lean). Source snippets below are exact checked-revision excerpts; the full module at the end includes its proof. The exported Lean file, not the wiki copy, is authoritative.
 
 ## 1. Read and check the theorem
 
@@ -27,17 +26,17 @@ Running `lake build` and `lake env lean CheckAxioms.lean` checks the actual impo
 
 Let `V` be the finite vertex type of `G`, `W` the finite vertex type of `H`, `B` the finite set of block labels, `e : V ↪ W` the fixed chosen embedding, and `block : W → B` the block-label map. The formal hypotheses require all of the following:
 
-1.  `IsEPPAEmbedding G H e`: the chosen embedding is induced and every partial automorphism of `G` extends **along that embedding** to an automorphism of `H`.
-2.  `IsVertexTransitive H`: every ordered pair of vertices of `H` can be related by an automorphism.
-3.  `InvariantBlockMap H block`, surjectivity of `block`, at least two block labels, and a fibre of size at least two: a genuine **nontrivial automorphism-invariant block system**, not an arbitrary partition of the selected copy.
-4.  `¬ IsHomogeneousGraph H` and `|W| ≤ 2|V|`.
-5.  `hGardinerG : IsHomogeneousGraph G → GardinerPublishedModels G`: **exactly one** external implication for this `G`.
+1. `IsEPPAEmbedding G H e`: the chosen embedding is induced and every partial automorphism of `G` extends **along that embedding** to an automorphism of `H`.
+2. `IsVertexTransitive H`: every ordered pair of vertices of `H` can be related by an automorphism.
+3. `InvariantBlockMap H block`, surjectivity of `block`, at least two block labels, and a fibre of size at least two: a genuine **nontrivial automorphism-invariant block system**, not an arbitrary partition of the selected copy.
+4. `¬ IsHomogeneousGraph H` and `|W| ≤ 2|V|`.
+5. `hGardinerG : IsHomogeneousGraph G → GardinerPublishedModels G`: **exactly one** external implication for this `G`.
 
 The conclusion proves **equality** `|W| = 2|V|` and a disjunction `GeneralImprimitiveHostModels G H e block` of fixed-embedding canonical host models or a Taylor-type pair pattern. No premise says the outside half is already a copy of the selected graph, no canonical coordinates are assumed, and no coherent choice of EPPA extensions is made.
 
 ### 2.1 EPPA and graph-homogeneity interfaces
 
-**`IsGraphAutomorphism`** ([source](../../EPPAIII/EPPA/Definitions.lean)). Graph automorphisms preserve both adjacency and nonadjacency.
+**`IsGraphAutomorphism`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/EPPA/Definitions.lean)). Graph automorphisms preserve both adjacency and nonadjacency.
 
 ```lean
 def IsGraphAutomorphism {V : Type*} (H : SimpleGraph V)
@@ -45,7 +44,7 @@ def IsGraphAutomorphism {V : Type*} (H : SimpleGraph V)
   ∀ u v : V, H.Adj u v ↔ H.Adj (f u) (f v)
 ```
 
-**`IsPartialGraphAutomorphism`** ([source](../../EPPAIII/EPPA/Definitions.lean)). Partial bijections are represented by the restriction of a full permutation to a finite domain.
+**`IsPartialGraphAutomorphism`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/EPPA/Definitions.lean)). Partial bijections are represented by the restriction of a full permutation to a finite domain.
 
 ```lean
 def IsPartialGraphAutomorphism {V : Type*} (G : SimpleGraph V)
@@ -53,7 +52,7 @@ def IsPartialGraphAutomorphism {V : Type*} (G : SimpleGraph V)
   ∀ u v : V, u ∈ D → v ∈ D → (G.Adj u v ↔ G.Adj (f u) (f v))
 ```
 
-**`IsInducedGraphEmbedding`** ([source](../../EPPAIII/EPPA/Definitions.lean)). The actual distinguished embedding must preserve and reflect adjacency.
+**`IsInducedGraphEmbedding`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/EPPA/Definitions.lean)). The actual distinguished embedding must preserve and reflect adjacency.
 
 ```lean
 def IsInducedGraphEmbedding {V W : Type*}
@@ -61,7 +60,7 @@ def IsInducedGraphEmbedding {V W : Type*}
   ∀ u v : V, G.Adj u v ↔ H.Adj (e u) (e v)
 ```
 
-**`IsEPPAEmbedding`** ([source](../../EPPAIII/EPPA/Definitions.lean)). The precise extension property does not prescribe coherent choices of host automorphisms.
+**`IsEPPAEmbedding`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/EPPA/Definitions.lean)). The precise extension property does not prescribe coherent choices of host automorphisms.
 
 ```lean
 def IsEPPAEmbedding {V W : Type*}
@@ -74,7 +73,7 @@ def IsEPPAEmbedding {V W : Type*}
         ∀ v : V, v ∈ D → q (e v) = e (p v)
 ```
 
-**`IsHomogeneousGraph`** ([source](../../EPPAIII/DoubleCover/RigidLayerHomogeneity.lean)). Graph homogeneity means every partial automorphism of the graph extends inside the graph itself.
+**`IsHomogeneousGraph`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/DoubleCover/RigidLayerHomogeneity.lean)). Graph homogeneity means every partial automorphism of the graph extends inside the graph itself.
 
 ```lean
 def IsHomogeneousGraph {V : Type*} (G : SimpleGraph V) : Prop :=
@@ -85,7 +84,7 @@ def IsHomogeneousGraph {V : Type*} (G : SimpleGraph V) : Prop :=
         ∀ x : V, x ∈ D → σ x = p x
 ```
 
-**`IsVertexTransitive`** ([source](../../EPPAIII/BlockSystems/TransitivePartition.lean)). Transitivity is expressed through genuine graph automorphisms.
+**`IsVertexTransitive`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TransitivePartition.lean)). Transitivity is expressed through genuine graph automorphisms.
 
 ```lean
 def IsVertexTransitive {W : Type*} (H : SimpleGraph W) : Prop :=
@@ -93,7 +92,7 @@ def IsVertexTransitive {W : Type*} (H : SimpleGraph W) : Prop :=
     IsGraphAutomorphism H q ∧ q u = v
 ```
 
-**`InvariantBlockMap`** ([source](../../EPPAIII/BlockSystems/Basic.lean)). The equivalence relation of belonging to the same block is invariant under every automorphism.
+**`InvariantBlockMap`** ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/Basic.lean)). The equivalence relation of belonging to the same block is invariant under every automorphism.
 
 ```lean
 def InvariantBlockMap {W B : Type*}
@@ -105,7 +104,7 @@ def InvariantBlockMap {W B : Type*}
 
 ### 2.2 Cluster and cocluster predicates
 
-These are intrinsic `P₃`/co-`P₃` formulations, not a chosen component partition ([source](../../EPPAIII/BlockSystems/ClusterObstructions.lean)).
+These are intrinsic `P₃`/co-`P₃` formulations, not a chosen component partition ([source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ClusterObstructions.lean)).
 
 ```lean
 def IsClusterGraph {V : Type*} (G : SimpleGraph V) : Prop :=
@@ -136,7 +135,7 @@ def CanonicalBaseCopy {U V : Type*}
 
 ### 3.2 Uniform clique unions, generalized covers, and Wagner
 
-Canonical clique-cover vertices have a side bit, a clique number, and a within-clique coordinate. `CrossType` lists the four diagonal inter-side relations, and a Boolean parameter specifies all cross-clique edges. These are definitions of candidate graphs, not assertions that every parameter choice is EPPA. [source](../../EPPAIII/CliqueCovers/Basic.lean)
+Canonical clique-cover vertices have a side bit, a clique number, and a within-clique coordinate. `CrossType` lists the four diagonal inter-side relations, and a Boolean parameter specifies all cross-clique edges. These are definitions of candidate graphs, not assertions that every parameter choice is EPPA. [source](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/CliqueCovers/Basic.lean)
 
 ```lean
 inductive CrossType where
@@ -497,19 +496,19 @@ end EPPAIII.BlockSystems
 
 `nonhomogeneous_imprimitive_eppa_host_exactly_double` uses the small-host ordered-pair orbit theorem. When `|W| < 2|V|`, a transitive EPPA host has the required ordered-edge and ordered-nonedge orbits. An invariant nontrivial block equivalence must then agree with adjacency or with nonadjacency away from the diagonal. Such a transitive graph is a uniform union of cliques or its complement, hence homogeneous. The assumed nonhomogeneity forces `|W|=2|V|`. This is *not* an appeal to a bare assertion that the host is connected.
 
-Key sources: [strict order](../../EPPAIII/BlockSystems/ImprimitiveStrictOrder.lean), [small host pair orbits](../../EPPAIII/BlockSystems/SmallHostRankThreeFinal.lean), [imprimitive rank-three homogeneity](../../EPPAIII/BlockSystems/RankThreeActualImprimitiveBlocks.lean).
+Key sources: [strict order](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveStrictOrder.lean), [small host pair orbits](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/SmallHostRankThreeFinal.lean), [imprimitive rank-three homogeneity](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RankThreeActualImprimitiveBlocks.lean).
 
 ### Step B — the selected base is homogeneous
 
 An external term `hGardinerG hHom` supplies a *concrete* graph equivalence to one of Gardiner's six finite homogeneous models. `gardiner_published_implies_normalized` uses explicitly proved C₅ and rook self-complementarity to reduce to four normalized model types. `imprimitive_actual_host_classification_of_base_models` then transports the **actual** induced EPPA embedding through the equivalence and invokes the separate classified equal-clique/Wagner, C₅, and rook host theorems. The external input is only the **classification of the base graph**, not a prepackaged host classification.
 
-Key sources: [literal Gardiner normalization](../../EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [source bridge](../../EPPAIII/BlockSystems/ImprimitiveGardinerBridge.lean), [actual-host Proposition 6.17](../../EPPAIII/BlockSystems/ImprimitiveProposition617.lean).
+Key sources: [literal Gardiner normalization](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [source bridge](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGardinerBridge.lean), [actual-host Proposition 6.17](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveProposition617.lean).
 
 ### Step C — the base is a cluster but not homogeneous
 
 The elementary checked lemma `cluster_homogeneous_or_unequal_degrees` says a cluster graph either is homogeneous (uniform clique sizes) or has vertices of different degrees. In the latter case the full unequal-clique host proof forces exactly two base clique components of different sizes, and shows that the transitive host is two complete graphs joined by a perfect matching. The difficult `k_i+k_j=m` equality is derived by symmetric cross-block degree counting, not by unsupported regularity intuition.
 
-Key sources: [regular cluster is homogeneous](../../EPPAIII/BlockSystems/ClusterRegularHomogeneity.lean), [actual two-block conclusion](../../EPPAIII/BlockSystems/UnequalCase1TwoBlocks.lean), [double-counting equation](../../EPPAIII/BlockSystems/CrossBlockSizeEquation.lean), [matching conclusion](../../EPPAIII/BlockSystems/UnequalCase1Matching.lean), [named host](../../EPPAIII/BlockSystems/Section6NonhomogeneousInterfaces.lean).
+Key sources: [regular cluster is homogeneous](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ClusterRegularHomogeneity.lean), [actual two-block conclusion](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/UnequalCase1TwoBlocks.lean), [double-counting equation](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CrossBlockSizeEquation.lean), [matching conclusion](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/UnequalCase1Matching.lean), [named host](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/Section6NonhomogeneousInterfaces.lean).
 
 ### Step D — the base is a cocluster
 
@@ -519,31 +518,31 @@ Pass to `(Gᶜ,Hᶜ)` using checked complement transport of EPPA, vertex transit
 
 The two-point EPPA/block argument proves the chosen base meets every block exactly once and all blocks have size two. A canonical equivalence `Bool × V ≃ W`, fixed on the actual selected copy, is **constructed**. The pair-pattern theorem eliminates the non-Taylor balanced inter-fibre possibilities for a nonhomogeneous base; mate edges remain uniformly optional. The ordered inter-block edge and nonedge orbit result is transported back to the original vertex type `W`. No coherent system of EPPA lifts is assumed.
 
-Key sources: [partition and double-counting](../../EPPAIII/BlockSystems/TransitivePartition.lean), [optional-mate Taylor classification](../../EPPAIII/DoubleCover/CompleteTaylor.lean), [actual ordered orbit transfer](../../EPPAIII/BlockSystems/OrderedInterblockOrbits.lean), [case assembly](../../EPPAIII/BlockSystems/ImprimitiveClassification.lean).
+Key sources: [partition and double-counting](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TransitivePartition.lean), [optional-mate Taylor classification](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/DoubleCover/CompleteTaylor.lean), [actual ordered orbit transfer](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/OrderedInterblockOrbits.lean), [case assembly](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveClassification.lean).
 
 ## 7. Dependencies and scope of the certificate
 
 | Statement or dependency | Lean source | What is actually proved |
 |---|---|---|
-| Exact-order reduction | [ImprimitiveStrictOrder](../../EPPAIII/BlockSystems/ImprimitiveStrictOrder.lean) | Nonhomogeneous imprimitive small host has exactly double the order |
-| Actual-host Proposition 6.17 | [ImprimitiveProposition617](../../EPPAIII/BlockSystems/ImprimitiveProposition617.lean) | Host models when a selected canonical base model is supplied |
-| Gardiner literal → normalized | [GardinerLiteralNormalization](../../EPPAIII/BlockSystems/GardinerLiteralNormalization.lean) | Checked finite graph equivalences and model implication |
+| Exact-order reduction | [ImprimitiveStrictOrder](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveStrictOrder.lean) | Nonhomogeneous imprimitive small host has exactly double the order |
+| Actual-host Proposition 6.17 | [ImprimitiveProposition617](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveProposition617.lean) | Host models when a selected canonical base model is supplied |
+| Gardiner literal → normalized | [GardinerLiteralNormalization](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/GardinerLiteralNormalization.lean) | Checked finite graph equivalences and model implication |
 | Gardiner classification itself | **External mathematical theorem** | Supplied as `hGardinerG`; **not** proved in this repository |
-| Global imprimitive necessity | [ImprimitiveGlobalClassification](../../EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean) | One disjunction for arbitrary selected base graph, fixed `e` and `block` |
-| Internal all-transversals/two-graph equivalence | [FourWayAllOrders](../../EPPAIII/TwoGraphs/FourWayAllOrders.lean) | Checked equivalence in the Taylor setting |
-| Nontrivial homogeneous two-graphs | [TwoGraphOrderFromGardiner](../../EPPAIII/TwoGraphs/TwoGraphOrderFromGardiner.lean) | Every descendant is a pentagon or the three-by-three rook graph by Gardiner, so the orders are six and ten |
-| Sufficiency of all five named imprimitive alternatives | [ImprimitiveNamedSufficiency](../../EPPAIII/BlockSystems/ImprimitiveNamedSufficiency.lean) | Each construction gives EPPA for the prescribed selected copy |
-| Full fixed-embedding equivalence | [SmallWitnessNamedClassification](../../EPPAIII/Primitive/SmallWitnessNamedClassification.lean) | Combines the primitive cases, five named imprimitive alternatives, and the two named Taylor doubles in both orientations |
-| Arbitrary selected copies in the named models | [ArbitrarySelectedCopies](../../validation/ArbitrarySelectedCopies.md) | Host automorphisms carry all copies described in Cases 3 and 4(a–f) to the fixed embeddings used in the sufficiency proofs |
+| Global imprimitive necessity | [ImprimitiveGlobalClassification](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean) | One disjunction for arbitrary selected base graph, fixed `e` and `block` |
+| Internal all-transversals/two-graph equivalence | [FourWayAllOrders](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/TwoGraphs/FourWayAllOrders.lean) | Checked equivalence in the Taylor setting |
+| Nontrivial homogeneous two-graphs | [TwoGraphOrderFromGardiner](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/TwoGraphs/TwoGraphOrderFromGardiner.lean) | Every descendant is a pentagon or the three-by-three rook graph by Gardiner, so the orders are six and ten |
+| Sufficiency of all five named imprimitive alternatives | [ImprimitiveNamedSufficiency](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveNamedSufficiency.lean) | Each construction gives EPPA for the prescribed selected copy |
+| Full fixed-embedding equivalence | [SmallWitnessNamedClassification](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/Primitive/SmallWitnessNamedClassification.lean) | Combines the primitive cases, five named imprimitive alternatives, and the two named Taylor doubles in both orientations |
+| Arbitrary selected copies in the named models | [ArbitrarySelectedCopies](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/validation/ArbitrarySelectedCopies.md) | Host automorphisms carry all copies described in Cases 3 and 4(a–f) to the fixed embeddings used in the sufficiency proofs |
 | Printed proof | Cumulative R17 patch | Repairs the affected claims and lemmas in Sections 5 and 6 |
 
 ### Corrections to frozen R17
 
-*   **Claim 5.14:** the maximal-domain extension step in the printed proof does not establish adjacency preservation. Lean uses a different invariant-pair argument.
-*   **Claim 5.15:** its conclusion follows from the alternative two-point pair-matrix proof; it does not validate the printed dependence on Claim 5.14.
-*   **Unequal-clique Case 1:** require a proof of positive common cross-block degree and `k_i+k_j=m`, followed by the connected-component/matching argument. Regularity alone does not classify the bipartite graph.
-*   **Proposition 6.17:** the printed equal-clique lemma is invoked without establishing an outside-half hypothesis; the stronger Lean theorem has no such hypothesis. The text also needs the `2G` alternative stated correctly.
-*   **Two invariant clique blocks** do not imply two maximal cliques (the triangular prism has further maximal cliques).
+- **Claim 5.14:** the maximal-domain extension step in the printed proof does not establish adjacency preservation. Lean uses a different invariant-pair argument.
+- **Claim 5.15:** its conclusion follows from the alternative two-point pair-matrix proof; it does not validate the printed dependence on Claim 5.14.
+- **Unequal-clique Case 1:** require a proof of positive common cross-block degree and `k_i+k_j=m`, followed by the connected-component/matching argument. Regularity alone does not classify the bipartite graph.
+- **Proposition 6.17:** the printed equal-clique lemma is invoked without establishing an outside-half hypothesis; the stronger Lean theorem has no such hypothesis. The text also needs the `2G` alternative stated correctly.
+- **Two invariant clique blocks** do not imply two maximal cliques (the triangular prism has further maximal cliques).
 
 ### Exact CI scope
 

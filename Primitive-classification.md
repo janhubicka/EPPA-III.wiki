@@ -25,11 +25,11 @@ transversals.
 
 ## How the primitive proof connects
 
-1.  The exact small-host trichotomy gives a complete graph, an edgeless graph, or a rank-three full automorphism action. Its conditional primitivity hypothesis is needed at exact doubled order. The homogeneous and imprimitive cases are discharged separately.
-2.  In a rank-three host, an automorphism fixing a selected vertex preserves the neighbours and the distinct non-neighbours. Extending a partial map while fixing that vertex transports EPPA to the selected vertices in each part.
-3.  The two parts and the selected vertex partition the host. Cardinality forces a part with at least half of its vertices selected. Both parts are transitive and strictly smaller, allowing the minimal-counterexample argument to invoke the **pair** classification. Using the host alone discards information needed in the stabilizer argument.
-4.  The rank-three catalogue identifies the ambient graph. Subconstituent identifications, parameter screens, local action bounds, finite checks and family exclusions are separate obligations. Complementation interchanges the two parts.
-5.  The final theorem needs both the necessity argument and the positive witness constructions or exact positive finite checks. Neither the trichotomy nor the catalogue supplies that equivalence.
+1. The exact small-host trichotomy gives a complete graph, an edgeless graph, or a rank-three full automorphism action. Its conditional primitivity hypothesis is needed at exact doubled order. The homogeneous and imprimitive cases are discharged separately.
+2. In a rank-three host, an automorphism fixing a selected vertex preserves the neighbours and the distinct non-neighbours. Extending a partial map while fixing that vertex transports EPPA to the selected vertices in each part.
+3. The two parts and the selected vertex partition the host. Cardinality forces a part with at least half of its vertices selected. Both parts are transitive and strictly smaller, allowing the minimal-counterexample argument to invoke the **pair** classification. Using the host alone discards information needed in the stabilizer argument.
+4. The rank-three catalogue identifies the ambient graph. Subconstituent identifications, parameter screens, local action bounds, finite checks and family exclusions are separate obligations. Complementation interchanges the two parts.
+5. The final theorem needs both the necessity argument and the positive witness constructions or exact positive finite checks. Neither the trichotomy nor the catalogue supplies that equivalence.
 
 The rank-three assumptions and finite computation boundary are listed on the [assumptions page](Primitive-classification-assumptions).
 
@@ -59,7 +59,7 @@ The axiom check detects proof dependencies introduced through Lean axioms. To au
 **Manuscript audited:** `main-new(20261119-143746).tex`, SHA-256 `3d625213b98f8c839d23373eaf130b1fd44862397c5338fbf27e0d2c25b332e0`.
 **Formal baseline:** repository `main`, commit `73975a93c441db090f1845906e0a230f66ec3973`.
 The paper states a classification for a **chosen induced subgraph** of a vertex-transitive host, with simultaneous complementation. The Lean endpoint
-[`smallWitnessNamedModelCases_iff_eppa_of_published_sources`](../../EPPAIII/Primitive/PublishedRecognitionAssembly.lean)
+[`smallWitnessNamedModelCases_iff_eppa_of_published_sources`](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/Primitive/PublishedRecognitionAssembly.lean)
 uses a **specific induced embedding** `e`, the half-order bound, host transitivity, `PublishedRecognitionSources`,
 `OrthogonalSearchChecks`, `SmallPaleyExclusions`, `PrimitiveFiniteChecks`, and
 `NamedTaylorFiniteChecks`. These inputs are *parameters*, not hidden proofs of the cited classifications or of the stated finite checks.
@@ -80,7 +80,7 @@ uses a **specific induced embedding** `e`, the half-order bound, host transitivi
 
 ### Triangular abstract-graph versus selected-edge-set bridge
 
-Let $F\subseteq E(K\_n)$ represent the chosen vertices of $T(n)$, $n\ge5$,
+Let $F\subseteq E(K_n)$ represent the chosen vertices of $T(n)$, $n\ge5$,
 with $|F|\ge n(n-1)/4$, and suppose its line graph is isomorphic to that of a
 triangle-free graph $Q$ on $n$ vertices. Whitney's line-graph exception
 exchanges an isolated triangle component with a three-edge star component.
@@ -98,9 +98,9 @@ abstract line-graph statement.
 
 ### Outstanding source-to-formalization caveats
 
-1.  The printed theorem's `\leanpartialpinned` annotation still claims that (4e) needs the corresponding-vertex condition; **that comment is obsolete** in the uploaded 14:37 source and should be updated, without changing the theorem.
-2.  The Schläfli finite premise proves orbit-based sufficiency/necessity for the **actual embedding**. The complete implication from the manuscript's potentially broader abstract-isomorphism reading to this orbit predicate is a separate obligation. No contradiction has been found; it must not be silently marked Lean-verified.
-3.  The main theorem's Lean proof is **conditional** on externally published catalogue/recognition data and finite checks. The full paper proof and the exact data import are not certified simply by a successful kernel check.
-4.  The introductory imprimitive summary omits the optional mate matching and some exceptional homogeneous-base hosts. That is a prose-level issue, separate from the corrected case (4e) statement.
+1. The printed theorem's `\leanpartialpinned` annotation still claims that (4e) needs the corresponding-vertex condition; **that comment is obsolete** in the uploaded 14:37 source and should be updated, without changing the theorem.
+2. The Schläfli finite premise proves orbit-based sufficiency/necessity for the **actual embedding**. The complete implication from the manuscript's potentially broader abstract-isomorphism reading to this orbit predicate is a separate obligation. No contradiction has been found; it must not be silently marked Lean-verified.
+3. The main theorem's Lean proof is **conditional** on externally published catalogue/recognition data and finite checks. The full paper proof and the exact data import are not certified simply by a successful kernel check.
+4. The introductory imprimitive summary omits the optional mate matching and some exceptional homogeneous-base hosts. That is a prose-level issue, separate from the corrected case (4e) statement.
 
 Do not claim an unconditional formalization of Gardiner, the rank-three group catalogue, or the separately specified computations. The exact checked statements and their hypotheses take precedence over comments in the manuscript.

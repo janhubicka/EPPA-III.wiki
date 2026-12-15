@@ -2,7 +2,7 @@
 
 **Purpose.** This page gives the precise Lean meaning of the Gardiner input to the EPPA III imprimitive-host necessity theorem. It separates (i) the **external classification of finite homogeneous graphs**, represented as a hypothesis, from (ii) the **internally proved normalization and host-classification deductions**.
 
-The source is [GardinerLiteralNormalization.lean](../../EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [ImprimitiveGardinerBridge.lean](../../EPPAIII/BlockSystems/ImprimitiveGardinerBridge.lean), and [ImprimitiveGlobalClassification.lean](../../EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean). All code excerpts below are copied from the documented branch; source files are authoritative.
+The source is [GardinerLiteralNormalization.lean](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/GardinerLiteralNormalization.lean), [ImprimitiveGardinerBridge.lean](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGardinerBridge.lean), and [ImprimitiveGlobalClassification.lean](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean). All code excerpts below are copied from the documented branch; source files are authoritative.
 
 ## 1. The **exact six-case** predicate
 
@@ -41,7 +41,7 @@ The first two disjuncts have `0 < s` and `0 < t`. Thus this **literal model pred
 
 ## 2. The actual external hypothesis of the global theorem
 
-In [the checked global theorem](../../EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean) the *only* Gardiner parameter is exactly:
+In [the checked global theorem](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveGlobalClassification.lean) the *only* Gardiner parameter is exactly:
 
 ```lean
 (hGardinerG : DoubleCover.IsHomogeneousGraph G →
@@ -252,7 +252,7 @@ theorem imprimitive_actual_host_classification_from_published_gardiner
       G (hGardinerPublished hHom))
 ```
 
-This theorem proves **host order exactly doubled** and `ImprimitiveHostModels G H e`. It requires the usual actual EPPA embedding, transitivity, nontrivial invariant blocks, nonhomogeneous host, size bound, and `hSource : IsHomogeneousGraph G ∨ IsClusterGraph G`. The only imported *classification* is Gardiner, and only for the given base `G`. The named host alternatives are separately established from genuine EPPA in [ImprimitiveProposition617.lean](../../EPPAIII/BlockSystems/ImprimitiveProposition617.lean), not assumed as a consequence of Gardiner.
+This theorem proves **host order exactly doubled** and `ImprimitiveHostModels G H e`. It requires the usual actual EPPA embedding, transitivity, nontrivial invariant blocks, nonhomogeneous host, size bound, and `hSource : IsHomogeneousGraph G ∨ IsClusterGraph G`. The only imported *classification* is Gardiner, and only for the given base `G`. The named host alternatives are separately established from genuine EPPA in [ImprimitiveProposition617.lean](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveProposition617.lean), not assumed as a consequence of Gardiner.
 
 ## 6. Why the global cocluster branch does not require Gardiner for the complement
 
@@ -284,7 +284,6 @@ This apparently small simplification matters: it prevents the completed theorem 
 | Sufficiency of every item of the named imprimitive disjunction | Checked directly for the prescribed selected copy |
 
 ### Reproduce the checked interfaces
-
 These commands inspect the **actual declarations and axioms** at the Git revision; they do not assert the external classification theorem:
 
 ```lean

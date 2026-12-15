@@ -7,8 +7,7 @@ This is the concrete-model companion to the [imprimitive classification](Imprimi
 A pair of distinct base vertices has four cross/top adjacency bits, with the bottom adjacency fixed by the selected graph. For a nonhomogeneous selected base, the EPPA/block argument eliminates the non-Taylor balanced configurations. Matching between mates of the same fibre is a distinct independent Boolean parameter.
 
 ### `PairPattern`
-
-**Source:** [Lean file](../../EPPAIII/DoubleCover/PairPatterns.lean). The exact four-bit record.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/DoubleCover/PairPatterns.lean). The exact four-bit record.
 
 ```lean
 structure PairPattern where
@@ -20,8 +19,7 @@ structure PairPattern where
 ```
 
 ### `taylor`
-
-**Source:** [Lean file](../../EPPAIII/DoubleCover/PairPatterns.lean). The Taylor choice of those bits (mate edges not included here).
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/DoubleCover/PairPatterns.lean). The Taylor choice of those bits (mate edges not included here).
 
 ```lean
 def taylor : PairPattern :=
@@ -29,8 +27,7 @@ def taylor : PairPattern :=
 ```
 
 ### `RepresentsPairPattern`
-
-**Source:** [Lean file](../../EPPAIII/DoubleCover/UniformPattern.lean). What it means for a labelled two-layer graph to realize one uniform pair matrix.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/DoubleCover/UniformPattern.lean). What it means for a labelled two-layer graph to realize one uniform pair matrix.
 
 ```lean
 def RepresentsPairPattern {V : Type*} (G : SimpleGraph V)
@@ -48,8 +45,7 @@ def RepresentsPairPattern {V : Type*} (G : SimpleGraph V)
 ## Two unequal clique components and the matched host
 
 ### `twoCliqueGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/TwoCliqueSwitching.lean). An arbitrary Boolean partition into two cliques, including empty parts.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TwoCliqueSwitching.lean). An arbitrary Boolean partition into two cliques, including empty parts.
 
 ```lean
 def twoCliqueGraph {V : Type*} (color : V → Bool) : SimpleGraph V where
@@ -65,8 +61,7 @@ def twoCliqueGraph {V : Type*} (color : V → Bool) : SimpleGraph V where
 ```
 
 ### `twoCliqueMatchedRel`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/TwoCliqueTaylorNamed.lean). The relation between the two enlarged clique components, with optional mate edges.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TwoCliqueTaylorNamed.lean). The relation between the two enlarged clique components, with optional mate edges.
 
 ```lean
 def twoCliqueMatchedRel {V : Type*} (c : V → Bool) (mate : Bool)
@@ -77,8 +72,7 @@ def twoCliqueMatchedRel {V : Type*} (c : V → Bool) (mate : Bool)
 ```
 
 ### `twoCliqueMatchedGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/TwoCliqueTaylorNamed.lean). The actual simple graph with that adjacency relation.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TwoCliqueTaylorNamed.lean). The actual simple graph with that adjacency relation.
 
 ```lean
 def twoCliqueMatchedGraph {V : Type*} (c : V → Bool)
@@ -106,8 +100,7 @@ def twoCliqueMatchedGraph {V : Type*} (c : V → Bool)
 ## Five-cycle host models
 
 ### `cycleFiveExplicitAdjacent`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The explicit mod-five adjacency that agrees with Mathlib's C5.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The explicit mod-five adjacency that agrees with Mathlib's C5.
 
 ```lean
 def cycleFiveExplicitAdjacent (x y : Fin 5) : Prop :=
@@ -120,8 +113,7 @@ instance : DecidableRel cycleFiveExplicitAdjacent := by
 ```
 
 ### `cycleFiveDoubleRelation`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The four possible layer/cross patterns before orbit exclusions.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The four possible layer/cross patterns before orbit exclusions.
 
 ```lean
 def cycleFiveDoubleRelation (topComplement diagonal : Bool)
@@ -140,8 +132,7 @@ def cycleFiveDoubleRelation (topComplement diagonal : Bool)
 ```
 
 ### `cycleFiveDoubleGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The simple graph built from that relation.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveDoubleClassification.lean). The simple graph built from that relation.
 
 ```lean
 def cycleFiveDoubleGraph (topComplement diagonal : Bool) :
@@ -158,8 +149,7 @@ instance (topComplement diagonal : Bool) :
 ```
 
 ### `cycleFiveDisjointDoubleGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveZeroCrossConclusion.lean). The disjoint union of two five-cycles, a genuine nonhomogeneous EPPA host.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveZeroCrossConclusion.lean). The disjoint union of two five-cycles, a genuine nonhomogeneous EPPA host.
 
 ```lean
 def cycleFiveDisjointDoubleGraph : SimpleGraph (Bool × Fin 5) where
@@ -176,8 +166,7 @@ def cycleFiveDisjointDoubleGraph : SimpleGraph (Bool × Fin 5) where
 ```
 
 ### `cycleFiveMatchingRelation`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveMatchingModels.lean). The prism/Petersen matching relation (with top-complement flag).
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveMatchingModels.lean). The prism/Petersen matching relation (with top-complement flag).
 
 ```lean
 def cycleFiveMatchingRelation (topComplement : Bool)
@@ -197,8 +186,7 @@ instance (topComplement : Bool) :
 ```
 
 ### `cycleFiveMatchingGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/CycleFiveMatchingModels.lean). The resulting ten-vertex matching graph.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveMatchingModels.lean). The resulting ten-vertex matching graph.
 
 ```lean
 def cycleFiveMatchingGraph (topComplement : Bool) :
@@ -217,8 +205,7 @@ instance (topComplement : Bool) :
 ## Three-by-three rook models
 
 ### `rookThreeGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/RookThreeBase.lean). The nine-vertex rook graph on a 3×3 grid.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeBase.lean). The nine-vertex rook graph on a 3×3 grid.
 
 ```lean
 def rookThreeGraph : SimpleGraph (Fin 3 × Fin 3) where
@@ -239,8 +226,7 @@ instance : DecidableRel rookThreeGraph.Adj := by
 ```
 
 ### `rookDoubleRelation`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean). Four possible rook-layer/cross adjacency choices.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean). Four possible rook-layer/cross adjacency choices.
 
 ```lean
 abbrev rookDoubleRelation (topComplement crossNonrook : Bool)
@@ -255,8 +241,7 @@ abbrev rookDoubleRelation (topComplement crossNonrook : Bool)
 ```
 
 ### `rookDoubleGraph`
-
-**Source:** [Lean file](../../EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean). The eighteen-vertex graph built from the chosen rook relation.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean). The eighteen-vertex graph built from the chosen rook relation.
 
 ```lean
 def rookDoubleGraph (topComplement crossNonrook : Bool) :
@@ -276,8 +261,7 @@ instance (topComplement crossNonrook : Bool) :
 ## Wagner's eight-vertex exceptional graph
 
 ### `wagnerCanonicalGraph`
-
-**Source:** [Lean file](../../EPPAIII/CliqueCovers/WagnerHostConclusion.lean). The exceptional Wagner host for the selected 2K2.
+**Source:** [Lean file](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/CliqueCovers/WagnerHostConclusion.lean). The exceptional Wagner host for the selected 2K2.
 
 ```lean
 def wagnerCanonicalGraph : SimpleGraph (CoverVertex 2 2) where
@@ -304,15 +288,15 @@ def wagnerCanonicalGraph : SimpleGraph (CoverVertex 2 2) where
 
 ## Why the host-model predicates are not themselves sufficiency results
 
-The [exact host disjunction](../../EPPAIII/BlockSystems/ImprimitiveProposition617.lean) uses these canonical graphs. Some of the underlying models are eliminated by EPPA, vertex-transitivity or imprimitivity, and some have independently checked sufficiency constructions. The **global necessity theorem** merely proves that every host under its hypotheses falls in the disjunction. It does not convert an arbitrary parameter choice into an EPPA witness.
+The [exact host disjunction](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/ImprimitiveProposition617.lean) uses these canonical graphs. Some of the underlying models are eliminated by EPPA, vertex-transitivity or imprimitivity, and some have independently checked sufficiency constructions. The **global necessity theorem** merely proves that every host under its hypotheses falls in the disjunction. It does not convert an arbitrary parameter choice into an EPPA witness.
 
 In particular: the literal Taylor double has no edges between mates, while `twoCliqueMatchedGraph c true` has a perfect matching between the relevant two complete components; `cycleFiveDisjointDoubleGraph` and its rook counterpart remain nonhomogeneous despite being disjoint doubles of homogeneous bases; the Petersen matching candidate is excluded from the **imprimitive** C5 singleton-cross-degree case by an actual block-invariance argument.
 
 ## Which finite cases are proved where
 
-*   [C5 low cross-degree conclusion](../../EPPAIII/BlockSystems/CycleFiveSmallCrossConclusion.lean), [C5 complement reduction](../../EPPAIII/BlockSystems/CycleFiveFinalImprimitiveClassification.lean), [Petersen imprimitivity exclusion](../../EPPAIII/BlockSystems/CycleFiveMatchingImprimitive.lean).
-*   [Rook degree-zero/four conclusion](../../EPPAIII/BlockSystems/RookThreeSmallCrossConclusion.lean), [Rook complement reduction](../../EPPAIII/BlockSystems/RookThreeFinalImprimitiveClassification.lean), [triangle certificates](../../EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean).
-*   [Two-clique matched host](../../EPPAIII/BlockSystems/TwoCliqueActualTaylorNamed.lean) and [actual imprimitive classification](../../EPPAIII/BlockSystems/Section6NonhomogeneousInterfaces.lean).
-*   [Wagner sufficiency](../../EPPAIII/CliqueCovers/WagnerSufficiency.lean) is a separate theorem from Wagner necessity.
+- [C5 low cross-degree conclusion](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveSmallCrossConclusion.lean), [C5 complement reduction](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveFinalImprimitiveClassification.lean), [Petersen imprimitivity exclusion](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/CycleFiveMatchingImprimitive.lean).
+- [Rook degree-zero/four conclusion](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeSmallCrossConclusion.lean), [Rook complement reduction](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeFinalImprimitiveClassification.lean), [triangle certificates](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/RookThreeTriangleCertificates.lean).
+- [Two-clique matched host](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/TwoCliqueActualTaylorNamed.lean) and [actual imprimitive classification](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/BlockSystems/Section6NonhomogeneousInterfaces.lean).
+- [Wagner sufficiency](https://github.com/janhubicka/EPPA-III/blob/74f03181f813b66aec1122b366f926f17975ca18/EPPAIII/CliqueCovers/WagnerSufficiency.lean) is a separate theorem from Wagner necessity.
 
 Return to [the global theorem](Imprimitive-Classification) or [Gardiner's exact external premise](Gardiner-External-Assumption).
